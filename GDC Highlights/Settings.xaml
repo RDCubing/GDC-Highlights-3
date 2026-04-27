@@ -1,0 +1,71 @@
+﻿<SettingsFlyout
+    x:Class="GDC_Highlights.Settings"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GDC_Highlights"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    IconSource="Assets/SmallLogo.png"
+    Title="Settings"
+    d:DesignWidth="346" HeaderBackground="#FF053827">
+    <SettingsFlyout.Background>
+        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="#e9f0f3" Offset="0"/>
+            <GradientStop Color="#a2a5ac" Offset="1"/>
+        </LinearGradientBrush>
+    </SettingsFlyout.Background>
+
+    <StackPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+
+        <!-- Content Section -->
+        <StackPanel Style="{StaticResource SettingsFlyoutSectionStyle}">
+
+            <!-- Header -->
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                   Text="Feed Settings"
+                   FontSize="28" />
+        </StackPanel>
+        <!-- SettingsFlyout.xaml -->
+        <ToggleSwitch x:Name="AutoRefreshToggle"
+              Header="Auto Refresh 15 Seconds"
+              Toggled="AutoRefreshToggle_Toggled"/>
+        <!-- Body -->
+        <TextBlock Text="RSS Feed URL"
+                   Margin="0,0,0,5"/>
+
+        <TextBox x:Name="FeedUrlTextBox"
+                 PlaceholderText="https://example.com/feed.xml"
+                 Width="250"/>
+
+        <Button Content="Save"
+                Margin="0,20,0,0"
+                Click="SaveButton_Click"/>
+        <TextBlock Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,25" TextWrapping="Wrap">
+            <TextBlock.Text>
+                Add any RSS feed URL, then click Save, and Refresh.
+            </TextBlock.Text>
+        </TextBlock>
+        <TextBlock Style="{StaticResource BodyTextBlockStyle}" Margin="0,0,0,25" TextWrapping="Wrap">
+            <TextBlock.Text>
+                NOTE: Adding a RSS feed URL replaces the current default GDC Highlights JSON feed. If you'd like to go back to the default, leave the box blank, click Save, and Refresh.
+            </TextBlock.Text>
+        </TextBlock>
+        <!-- Content Section -->
+        <StackPanel Style="{StaticResource SettingsFlyoutSectionStyle}">
+            <!-- Header -->
+            <TextBlock Style="{StaticResource TitleTextBlockStyle}"
+                   Text="Personalize"
+                   FontSize="28" />
+
+        </StackPanel>
+        <ComboBox x:Name="CanvasStyleComboBox"
+          SelectionChanged="CanvasStyleComboBox_SelectionChanged"
+          SelectedValuePath="Content">
+            <ComboBoxItem Content="Default"/>
+            <ComboBoxItem Content="Blue Gradient"/>
+            <ComboBoxItem Content="Warm Accent"/>
+            <ComboBoxItem Content="High Contrast"/>
+        </ComboBox>
+    </StackPanel>
+</SettingsFlyout>

@@ -1,0 +1,203 @@
+﻿<Page
+    x:Class="GDC_Highlights.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:GDC_Highlights"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <local:ImageConverter x:Key="ImageConverter"/>
+        <!-- Smooth fade and slide animation for main content -->
+        <Storyboard x:Name="PageLoadStoryboard">
+            <!-- Fade in -->
+            <DoubleAnimation
+            Storyboard.TargetName="RootGrid"
+            Storyboard.TargetProperty="Opacity"
+            From="0"
+            To="1"
+            Duration="0:0:1">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <!-- Slide up -->
+            <DoubleAnimation
+            Storyboard.TargetName="RootGrid"
+            Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+            From="50"
+            To="0"
+            Duration="0:0:1">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </Page.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#202020" Offset="0"/>
+                <GradientStop Color="#2C2C2C" Offset="0.5"/>
+                <GradientStop Color="#383838" Offset="1"/>
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- Add rows -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="*"/>
+            <!-- Main content -->
+        </Grid.RowDefinitions>
+
+        <Grid.RenderTransform>
+            <TranslateTransform Y="50"/>
+        </Grid.RenderTransform>
+
+        <Canvas x:Name="BackgroundCanvas" Grid.ColumnSpan="2" IsHitTestVisible="False">
+
+            <!-- Top-left polygon -->
+            <Polygon x:Name="PolygonTopLeft"
+             Points="0,0 400,0 250,200 0,150"
+             Fill="#FF2D89EF"
+             Opacity="0.15"/>
+
+            <!-- Middle diagonal -->
+            <Polygon x:Name="PolygonMiddle"
+             Points="200,0 800,0 600,300 150,250"
+             Fill="#FF0078D7"
+             Opacity="0.1"/>
+
+            <!-- Bottom-right polygon -->
+            <Polygon x:Name="PolygonBottomRight"
+             Points="600,200 1200,400 1200,800 400,600"
+             Fill="#FF1B5EAA"
+             Opacity="0.12"/>
+        </Canvas>
+
+        <TextBlock Text="GDC Highlights"
+           Style="{StaticResource HeaderTextBlockStyle}"
+           Margin="20,30,20,10"
+           HorizontalAlignment="Left"
+           VerticalAlignment="Center"/>
+
+        <!-- Main content grid -->
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <!-- Sidebar -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Top bar: count + refresh -->
+                <Grid Grid.Row="0" Margin="10,10,10,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Total highlights text -->
+                    <TextBlock x:Name="TotalHighlightsText"
+                   Text="Total highlights: 0"
+                   VerticalAlignment="Center"
+                   Style="{StaticResource CaptionTextBlockStyle}"/>
+
+                    <!-- Refresh button -->
+                    <Button x:Name="RefreshButton"
+                Content="⟳ Refresh"
+                Grid.Column="1"
+                Margin="10,0,0,0"
+                Click="RefreshButton_Click"/>
+                </Grid>
+
+                <!-- ListView -->
+                <ListView x:Name="HighlightsList"
+              Grid.Row="1"
+              SelectionChanged="HighlightsList_SelectionChanged"
+              IsSwipeEnabled="False"
+              Padding="10">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Grid Grid.Column="0"
+      Width="60"
+      Height="60">
+
+                                    <Image Width="60"
+       Height="60"
+       Stretch="UniformToFill"
+       Source="{Binding image, Converter={StaticResource ImageConverter}}">
+                                        <Image.Clip>
+                                            <RectangleGeometry Rect="0,0,60,60"/>
+                                        </Image.Clip>
+                                    </Image>
+
+                                </Grid>
+
+                                <!-- Text -->
+                                <StackPanel Grid.Column="1"
+                Margin="10,0,0,0"
+                VerticalAlignment="Center">
+
+                                    <TextBlock Text="{Binding title}"
+                   Style="{StaticResource TitleTextBlockStyle}"
+                   TextWrapping="Wrap"
+                   FontSize="14"/>
+
+                                    <TextBlock Text="{Binding author}"
+                   Style="{StaticResource CaptionTextBlockStyle}"
+                   Opacity="0.7"
+                   FontSize="12"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+
+            <!-- Main content -->
+            <ScrollViewer Grid.Column="1"
+                      Padding="30"
+                      HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto"
+                    ZoomMode="Disabled">
+                <StackPanel>
+                    <TextBlock x:Name="ContentTitle"
+                           Style="{StaticResource SubheaderTextBlockStyle}"
+                           TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ContentAuthor"
+                           Style="{StaticResource SubtitleTextBlockStyle}"
+                           Opacity="0.7"
+                           Margin="0,0,0,20"/>
+                    <Button x:Name="OpenLinkButton"
+                        Content="Open in Browser"
+                        Margin="0,10,0,20"
+                        Click="OpenLinkButton_Click"/>
+                    <TextBlock x:Name="ContentBody"
+                           Style="{StaticResource BodyTextBlockStyle}"
+                           TextWrapping="Wrap"/>
+
+                </StackPanel>
+            </ScrollViewer>
+
+        </Grid>
+    </Grid>
+</Page>
